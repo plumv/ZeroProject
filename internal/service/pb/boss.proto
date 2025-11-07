@@ -1,0 +1,74 @@
+syntax = "proto3";
+
+package boss;
+
+option go_package = "/user";
+
+import "internal/service/pb/base.proto";
+
+message User{
+  int64  id = 1;
+  string name = 2;
+  int32 age = 3;
+  string email = 4;
+}
+
+message UserQueryReq{
+  string name = 1;
+  int32 age = 2;
+}
+
+message UserCreateReq{
+  string name = 1;
+  int32 age = 2;
+  string email = 3;
+  string password = 4;
+}
+
+message UserUpdateReq{
+  int64  id = 1;
+  string name = 2;
+  int32 age = 3;
+  string email = 4;
+}
+
+message UserIdReq{
+  int64 id = 1;
+}
+
+message UserListReq{
+  base.SortReq sort = 1;
+  UserQueryReq query = 2;
+}
+
+message UserPageReq{
+  base.PageReq page = 1;
+  base.SortReq sort = 2;
+  UserQueryReq query = 3;
+}
+
+message UserResp{
+  base.ResultResp r = 1;
+  User data = 2;
+}
+message UserListResp{
+  base.ResultResp r = 1;
+  repeated User data = 2;
+}
+message UserPageResp{
+  base.ResultResp r = 1;
+  base.PageResp page = 2;
+  repeated User data = 3;
+}
+
+service UserService {
+  rpc CreateUser (UserCreateReq) returns (UserResp);
+  rpc GetUser (UserIdReq) returns (UserResp);
+  rpc UpdateUser (UserUpdateReq) returns (UserResp);
+  rpc DeleteUser (UserIdReq) returns (UserResp);
+  rpc ListUsers (UserListReq) returns (UserListResp);
+  rpc PageUsers (UserPageReq) returns (UserPageResp);
+}
+
+
+

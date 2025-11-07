@@ -1,0 +1,27 @@
+syntax = "proto3";
+// ============通用message==================
+package base;
+
+option go_package = "github.com/plumriver/zeroproject/internal/service/base";
+
+
+message SortReq{
+  string order  = 1;
+  string sort  = 2;
+}
+
+message PageReq{
+  int32 page_size = 1;
+  int32 page = 2;
+}
+
+message ResultResp{
+  int32 code  = 1;
+  string msg = 2;
+}
+
+message PageResp{
+  int64 total  = 1;
+}
+
+

@@ -4,9 +4,9 @@ use (
 	./internal/model
 	./internal/service/base
 	./internal/service/book
-	./internal/service/user
+	./internal/service/boss
 	./restful/boss
+	./restful/gateway
 	./service/book
-	./service/user
-	restful/gateway
+	./service/boss
 )

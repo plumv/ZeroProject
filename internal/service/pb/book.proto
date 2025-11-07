@@ -1,0 +1,73 @@
+syntax = "proto3";
+
+package book;
+
+option go_package = "/book";
+
+import "internal/service/pb/base.proto";
+
+message Book{
+  int64  id = 1;
+  string name = 2;
+  string auth = 3;
+  string content = 4;
+}
+
+message BookQueryReq{
+  string name = 1;
+  string auth = 2;
+}
+
+message BookCreateReq{
+  string name = 1;
+  string auth = 2;
+  string content = 3;
+}
+
+message BookUpdateReq{
+  int64  id = 1;
+  string name = 2;
+  string auth = 3;
+  string content = 4;
+}
+
+message BookIdReq{
+  int64 id = 1;
+}
+
+message BookListReq{
+  base.SortReq sort = 1;
+  BookQueryReq query = 2;
+}
+
+message BookPageReq{
+  base.PageReq page = 1;
+  base.SortReq sort = 2;
+  BookQueryReq query = 3;
+}
+
+message BookResp{
+  base.ResultResp r = 1;
+  Book data = 2;
+}
+message BookListResp{
+  base.ResultResp r = 1;
+  repeated Book data = 2;
+}
+message BookPageResp{
+  base.ResultResp r = 1;
+  base.PageResp page = 2;
+  repeated Book data = 3;
+}
+
+service BookService {
+  rpc CreateBook (BookCreateReq) returns (BookResp);
+  rpc GetBook (BookIdReq) returns (BookResp);
+  rpc UpdateBook (BookUpdateReq) returns (BookResp);
+  rpc DeleteBook (BookIdReq) returns (BookResp);
+  rpc ListBooks (BookListReq) returns (BookListResp);
+  rpc PageBooks (BookPageReq) returns (BookPageResp);
+}
+
+
+

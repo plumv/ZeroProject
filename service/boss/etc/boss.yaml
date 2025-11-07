@@ -1,0 +1,11 @@
+Name: boss.rpc
+ListenOn: 0.0.0.0:9000
+Mode: dev
+#Etcd:
+#  Hosts:
+#  - 127.0.0.1:2379
+#  Key: boss.rpc
+
+BookRpc:
+  Target: 127.0.0.1:9001
+
