@@ -26,7 +26,7 @@ func NewDeleteUserLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Delete
 	}
 }
 
-func (l *DeleteUserLogic) DeleteUser(req *types.IdPathReq) (resp *types.BaseResp, err error) {
+func (l *DeleteUserLogic) DeleteUser(req *types.IdPathReq) (resp *types.UserResp, err error) {
 	// todo: add your logic here and delete this line
 
 	return

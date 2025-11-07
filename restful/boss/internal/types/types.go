@@ -3,6 +3,11 @@
 
 package types
 
+type BaseResp struct {
+	Code int    `json:"code"`
+	Msg  string `json:"msg"`
+}
+
 type PageReq struct {
 	SortReq
 	Page     int64 `json:"page,optional,default=0"`

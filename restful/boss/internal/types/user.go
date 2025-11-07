@@ -3,11 +3,6 @@
 
 package types
 
-type BaseResp struct {
-	Code int    `json:"code"`
-	Msg  string `json:"msg"`
-}
-
 type IdPathReq struct {
 	Id int64 `path:"id"`
 }

@@ -594,11 +594,43 @@
             "schema": {
               "type": "object",
               "properties": {
-                "code": {
-                  "type": "integer"
+                "data": {
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "name",
+                    "age",
+                    "email"
+                  ],
+                  "properties": {
+                    "age": {
+                      "type": "integer"
+                    },
+                    "email": {
+                      "type": "string"
+                    },
+                    "id": {
+                      "type": "integer"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  }
                 },
-                "msg": {
-                  "type": "string"
+                "r": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "msg"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "integer"
+                    },
+                    "msg": {
+                      "type": "string"
+                    }
+                  }
                 }
               }
             }
@@ -607,7 +639,7 @@
       }
     }
   },
-  "x-date": "2025-11-07 10:49:23",
+  "x-date": "2025-11-07 10:53:07",
   "x-description": "This is a goctl generated swagger file.",
   "x-github": "https://github.com/zeromicro/go-zero",
   "x-go-zero-doc": "https://go-zero.dev/",

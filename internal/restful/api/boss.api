@@ -1,23 +1,24 @@
 syntax = "v1"
 
 info (
-    title: "Boss服务"                        // 对应 swagger 中的标题
-    description: "提供用户,权限等的功能"  // 对应 swagger 中的描述
-    version: "v1"                            // 对应 swagger 中的版本
-    termsOfService: "https://github.com/plumriver/zeroproject"  // API服务条款URL
-    contactName: "plumriver"                                // 技术支持联系人姓名
-    contactURL: "https://github.com/plumriver/zeroproject"     // 联系人相关链接
-    contactEmail: "plumriver@gmail.com"                      // 联系人邮箱
-    licenseName: "MIT"  // 许可证类型(如 MIT/Apache 2.0/GPL等)
-    licenseURL: "https://github.com/zeromicro/go-zero/blob/master/LICENSE"  // 许可证详情URL
-    consumes: "application/json"  // 默认请求内容类型，可配置多个用逗号分隔
-    produces: "application/json"  // 默认响应内容类型，可配置多个用逗号分隔
-    schemes: "http/https"              // 支持协议(http/https/ws/wss)，可配置多个
-    host: "127.0.0.1:8000"           // API服务主机地址(不带协议头)
-    basePath: "/boss"               // API基础路径，所有接口都会添加此前缀
-    wrapCodeMsg: false // 注意：布尔值语法在 goctl 1.8.4 版本支持，
-    bizCodeEnumDescription: "0-成功<br>40000-提示<br>50000-错误"
+	title:                  "Boss服务" // 对应 swagger 中的标题
+	description:            "提供用户,权限等的功能" // 对应 swagger 中的描述
+	version:                "v1" // 对应 swagger 中的版本
+	termsOfService:         "https://github.com/plumriver/zeroproject" // API服务条款URL
+	contactName:            "plumriver" // 技术支持联系人姓名
+	contactURL:             "https://github.com/plumriver/zeroproject" // 联系人相关链接
+	contactEmail:           "plumriver@gmail.com" // 联系人邮箱
+	licenseName:            "MIT" // 许可证类型(如 MIT/Apache 2.0/GPL等)
+	licenseURL:             "https://github.com/zeromicro/go-zero/blob/master/LICENSE" // 许可证详情URL
+	consumes:               "application/json" // 默认请求内容类型，可配置多个用逗号分隔
+	produces:               "application/json" // 默认响应内容类型，可配置多个用逗号分隔
+	schemes:                "http/https" // 支持协议(http/https/ws/wss)，可配置多个
+	host:                   "127.0.0.1:8000" // API服务主机地址(不带协议头)
+	basePath:               "/boss" // API基础路径，所有接口都会添加此前缀
+	wrapCodeMsg:            false // 注意：布尔值语法在 goctl 1.8.4 版本支持，
+	bizCodeEnumDescription: "0-成功<br>40000-提示<br>50000-错误"
 )
+
 /*
 运行命令为: goctl api go --api api/boss.api --dir .
 */
@@ -81,39 +82,43 @@ type (
 	timeout: 3s
 	//        middleware: AuthInterceptor
 	maxBytes: 1048576
-
-    tags: "用户操作"  // 指定swagger的
+	tags:     "用户操作" // 指定swagger的
 )
 // 服务名可以重复，服务名指定了main，配置文件的名称
 service boss {
-    @doc (
-        description: "创建用户"
-    )
-    @handler createUser
+	@doc (
+		description: "创建用户"
+	)
+	@handler createUser
 	post /user (UserCteateReq) returns (UserResp)
-    @doc (
-        description: "获取用户"
-    )
+
+	@doc (
+		description: "获取用户"
+	)
 	@handler getUser
 	get /user/:id (IdPathReq) returns (UserResp)
-    @doc (
-        description: "更新用户"
-    )
+
+	@doc (
+		description: "更新用户"
+	)
 	@handler updateUser
 	put /user/:id (UserUpdateReq) returns (UserResp)
-    @doc (
-        description: "删除用户"
-    )
+
+	@doc (
+		description: "删除用户"
+	)
 	@handler deleteUser
-	delete /user/:id (IdPathReq) returns (BaseResp)
-    @doc (
-        description: "用户列表查询"
-    )
+	delete /user/:id (IdPathReq) returns (UserResp)
+
+	@doc (
+		description: "用户列表查询"
+	)
 	@handler listUsers
 	post /user/list (UserListReq) returns (UserListResp)
-    @doc (
-        description: "用户分页查询"
-    )
+
+	@doc (
+		description: "用户分页查询"
+	)
 	@handler pageUsers
 	post /user/page (UserPageReq) returns (UserPageResp)
 }
