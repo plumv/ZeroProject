@@ -42,7 +42,7 @@
         "tags": [
           "用户操作"
         ],
-        "summary": "createUser",
+        "summary": "创建用户",
         "operationId": "userCreateUser",
         "parameters": [
           {
@@ -59,19 +59,23 @@
               ],
               "properties": {
                 "age": {
+                  "description": "年龄",
                   "type": "integer",
                   "maximum": 200,
                   "minimum": 0
                 },
                 "email": {
+                  "description": "邮箱",
                   "type": "string",
                   "maximum": 200,
                   "minimum": 0
                 },
                 "name": {
+                  "description": "名称",
                   "type": "string"
                 },
                 "passwrod": {
+                  "description": "密码",
                   "type": "string"
                 }
               }
@@ -94,15 +98,19 @@
                   ],
                   "properties": {
                     "age": {
+                      "description": "年龄",
                       "type": "integer"
                     },
                     "email": {
+                      "description": "邮箱",
                       "type": "string"
                     },
                     "id": {
+                      "description": "ID",
                       "type": "integer"
                     },
                     "name": {
+                      "description": "名称",
                       "type": "string"
                     }
                   }
@@ -115,9 +123,11 @@
                   ],
                   "properties": {
                     "code": {
+                      "description": "状态码",
                       "type": "integer"
                     },
                     "msg": {
+                      "description": "状态信息",
                       "type": "string"
                     }
                   }
@@ -143,7 +153,7 @@
         "tags": [
           "用户操作"
         ],
-        "summary": "listUsers",
+        "summary": "用户列表查询",
         "operationId": "userListUsers",
         "parameters": [
           {
@@ -157,9 +167,11 @@
                   "type": "object",
                   "properties": {
                     "age": {
+                      "description": "年龄",
                       "type": "integer"
                     },
                     "name": {
+                      "description": "名称",
                       "type": "string"
                     }
                   }
@@ -168,6 +180,7 @@
                   "type": "object",
                   "properties": {
                     "order": {
+                      "description": "排序方式",
                       "type": "string",
                       "default": "desc",
                       "enum": [
@@ -177,6 +190,7 @@
                       "example": "desc"
                     },
                     "sort": {
+                      "description": "排序字段",
                       "type": "string",
                       "default": "id",
                       "example": "id"
@@ -205,15 +219,19 @@
                     ],
                     "properties": {
                       "age": {
+                        "description": "年龄",
                         "type": "integer"
                       },
                       "email": {
+                        "description": "邮箱",
                         "type": "string"
                       },
                       "id": {
+                        "description": "ID",
                         "type": "integer"
                       },
                       "name": {
+                        "description": "名称",
                         "type": "string"
                       }
                     }
@@ -227,9 +245,11 @@
                   ],
                   "properties": {
                     "code": {
+                      "description": "状态码",
                       "type": "integer"
                     },
                     "msg": {
+                      "description": "状态信息",
                       "type": "string"
                     }
                   }
@@ -255,7 +275,7 @@
         "tags": [
           "用户操作"
         ],
-        "summary": "pageUsers",
+        "summary": "用户分页查询",
         "operationId": "userPageUsers",
         "parameters": [
           {
@@ -269,6 +289,7 @@
                   "type": "object",
                   "properties": {
                     "order": {
+                      "description": "排序方式",
                       "type": "string",
                       "default": "desc",
                       "enum": [
@@ -278,16 +299,19 @@
                       "example": "desc"
                     },
                     "page": {
+                      "description": "第几页",
                       "type": "integer",
                       "default": 0,
                       "example": 0
                     },
                     "pageSize": {
+                      "description": "每页的个数",
                       "type": "integer",
                       "default": 10,
                       "example": 10
                     },
                     "sort": {
+                      "description": "排序字段",
                       "type": "string",
                       "default": "id",
                       "example": "id"
@@ -298,9 +322,11 @@
                   "type": "object",
                   "properties": {
                     "age": {
+                      "description": "年龄",
                       "type": "integer"
                     },
                     "name": {
+                      "description": "名称",
                       "type": "string"
                     }
                   }
@@ -309,6 +335,7 @@
                   "type": "object",
                   "properties": {
                     "order": {
+                      "description": "排序方式",
                       "type": "string",
                       "default": "desc",
                       "enum": [
@@ -318,6 +345,7 @@
                       "example": "desc"
                     },
                     "sort": {
+                      "description": "排序字段",
                       "type": "string",
                       "default": "id",
                       "example": "id"
@@ -346,15 +374,19 @@
                     ],
                     "properties": {
                       "age": {
+                        "description": "年龄",
                         "type": "integer"
                       },
                       "email": {
+                        "description": "邮箱",
                         "type": "string"
                       },
                       "id": {
+                        "description": "ID",
                         "type": "integer"
                       },
                       "name": {
+                        "description": "名称",
                         "type": "string"
                       }
                     }
@@ -367,6 +399,7 @@
                   ],
                   "properties": {
                     "total": {
+                      "description": "总记录数",
                       "type": "integer"
                     }
                   }
@@ -379,9 +412,11 @@
                   ],
                   "properties": {
                     "code": {
+                      "description": "状态码",
                       "type": "integer"
                     },
                     "msg": {
+                      "description": "状态信息",
                       "type": "string"
                     }
                   }
@@ -404,11 +439,12 @@
         "tags": [
           "用户操作"
         ],
-        "summary": "getUser",
+        "summary": "获取用户",
         "operationId": "userGetUser",
         "parameters": [
           {
             "type": "integer",
+            "description": "ID",
             "name": "id",
             "in": "path",
             "required": true
@@ -430,15 +466,19 @@
                   ],
                   "properties": {
                     "age": {
+                      "description": "年龄",
                       "type": "integer"
                     },
                     "email": {
+                      "description": "邮箱",
                       "type": "string"
                     },
                     "id": {
+                      "description": "ID",
                       "type": "integer"
                     },
                     "name": {
+                      "description": "名称",
                       "type": "string"
                     }
                   }
@@ -451,9 +491,11 @@
                   ],
                   "properties": {
                     "code": {
+                      "description": "状态码",
                       "type": "integer"
                     },
                     "msg": {
+                      "description": "状态信息",
                       "type": "string"
                     }
                   }
@@ -477,11 +519,12 @@
         "tags": [
           "用户操作"
         ],
-        "summary": "updateUser",
+        "summary": "更新用户",
         "operationId": "userUpdateUser",
         "parameters": [
           {
             "type": "integer",
+            "description": "ID",
             "name": "id",
             "in": "path",
             "required": true
@@ -499,16 +542,19 @@
               ],
               "properties": {
                 "age": {
+                  "description": "年龄",
                   "type": "integer",
                   "maximum": 200,
                   "minimum": 0
                 },
                 "email": {
+                  "description": "邮箱",
                   "type": "string",
                   "maximum": 200,
                   "minimum": 0
                 },
                 "name": {
+                  "description": "名称",
                   "type": "string"
                 }
               }
@@ -531,15 +577,19 @@
                   ],
                   "properties": {
                     "age": {
+                      "description": "年龄",
                       "type": "integer"
                     },
                     "email": {
+                      "description": "邮箱",
                       "type": "string"
                     },
                     "id": {
+                      "description": "ID",
                       "type": "integer"
                     },
                     "name": {
+                      "description": "名称",
                       "type": "string"
                     }
                   }
@@ -552,9 +602,11 @@
                   ],
                   "properties": {
                     "code": {
+                      "description": "状态码",
                       "type": "integer"
                     },
                     "msg": {
+                      "description": "状态信息",
                       "type": "string"
                     }
                   }
@@ -578,11 +630,12 @@
         "tags": [
           "用户操作"
         ],
-        "summary": "deleteUser",
+        "summary": "删除用户",
         "operationId": "userDeleteUser",
         "parameters": [
           {
             "type": "integer",
+            "description": "ID",
             "name": "id",
             "in": "path",
             "required": true
@@ -604,15 +657,19 @@
                   ],
                   "properties": {
                     "age": {
+                      "description": "年龄",
                       "type": "integer"
                     },
                     "email": {
+                      "description": "邮箱",
                       "type": "string"
                     },
                     "id": {
+                      "description": "ID",
                       "type": "integer"
                     },
                     "name": {
+                      "description": "名称",
                       "type": "string"
                     }
                   }
@@ -625,9 +682,11 @@
                   ],
                   "properties": {
                     "code": {
+                      "description": "状态码",
                       "type": "integer"
                     },
                     "msg": {
+                      "description": "状态信息",
                       "type": "string"
                     }
                   }
@@ -639,7 +698,7 @@
       }
     }
   },
-  "x-date": "2025-11-07 10:53:07",
+  "x-date": "2025-11-07 13:20:59",
   "x-description": "This is a goctl generated swagger file.",
   "x-github": "https://github.com/zeromicro/go-zero",
   "x-go-zero-doc": "https://go-zero.dev/",

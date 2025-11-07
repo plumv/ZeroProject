@@ -26,26 +26,26 @@ import "base.api"
 
 type (
 	User {
-		Id    int64  `json:"id"`
-		Name  string `json:"name"`
-		Age   int32  `json:"age"`
-		Email string `json:"email"`
+		Id    int64  `json:"id"` // ID
+		Name  string `json:"name"` // 名称
+		Age   int32  `json:"age"` // 年龄
+		Email string `json:"email"` // 邮箱
 	}
 	UserQueryReq {
-		Name string `json:"name,optional"`
-		Age  int32  `json:"age,optional"`
+		Name string `json:"name,optional"` // 名称
+		Age  int32  `json:"age,optional"` // 年龄
 	}
 	UserCteateReq {
-		Name     string `json:"name"`
-		Age      int32  `json:"age,range=[0:200]"`
-		Email    string `json:"email,range=[0:200]"`
-		Password string `json:"passwrod"`
+		Name     string `json:"name"` // 名称
+		Age      int32  `json:"age,range=[0:200]"` // 年龄
+		Email    string `json:"email,range=[0:200]"` // 邮箱
+		Password string `json:"passwrod"` // 密码
 	}
 	UserUpdateReq {
 		IdPathReq
-		Name  string `json:"name"`
-		Age   int32  `json:"age,range=[0:200]"`
-		Email string `json:"email,range=[0:200]"`
+		Name  string `json:"name"` // 名称
+		Age   int32  `json:"age,range=[0:200]"` // 年龄
+		Email string `json:"email,range=[0:200]"` // 邮箱
 	}
 	UserIdReq {
 		IdPathReq
@@ -87,36 +87,42 @@ type (
 // 服务名可以重复，服务名指定了main，配置文件的名称
 service boss {
 	@doc (
+        summary: "创建用户"
 		description: "创建用户"
 	)
 	@handler createUser
 	post /user (UserCteateReq) returns (UserResp)
 
 	@doc (
+        summary: "获取用户"
 		description: "获取用户"
 	)
 	@handler getUser
 	get /user/:id (IdPathReq) returns (UserResp)
 
 	@doc (
+        summary: "更新用户"
 		description: "更新用户"
 	)
 	@handler updateUser
 	put /user/:id (UserUpdateReq) returns (UserResp)
 
 	@doc (
+        summary: "删除用户"
 		description: "删除用户"
 	)
 	@handler deleteUser
 	delete /user/:id (IdPathReq) returns (UserResp)
 
 	@doc (
+        summary: "用户列表查询"
 		description: "用户列表查询"
 	)
 	@handler listUsers
 	post /user/list (UserListReq) returns (UserListResp)
 
 	@doc (
+        summary: "用户分页查询"
 		description: "用户分页查询"
 	)
 	@handler pageUsers

@@ -8,29 +8,29 @@ info(
 type (
     // 统一的ID字段
     IdPathReq {
-        Id int64 `path:"id"`
+        Id int64 `path:"id"` // ID
     }
     // 统一的查询内容请求
      SortReq {
-        Sort string `json:"sort,optional,default=id"`
-        Order string `json:"order,optional,default=desc,options=asc|desc"`
+        Sort string `json:"sort,optional,default=id"` // 排序字段
+        Order string `json:"order,optional,default=desc,options=asc|desc"` // 排序方式
     }
 
     // 统一的查询内容请求
      PageReq {
         SortReq
-        Page int64 `json:"page,optional,default=0"`
-        PageSize int64 `json:"pageSize,optional,default=10"`
+        Page int64 `json:"page,optional,default=0"` // 第几页
+        PageSize int64 `json:"pageSize,optional,default=10"` // 每页的个数
     }
     // 统一的响应格式内容
     BaseResp {
-        Code int    `json:"code"`
-        Msg  string `json:"msg"`
+        Code int    `json:"code"` // 状态码
+        Msg  string `json:"msg"` // 状态信息
         //    Data any   `json:"data"`
     }
     // 统一的分页内容响应
     PageResp {
-        Total int64 `json:"total"`
+        Total int64 `json:"total"` // 总记录数
         //    Data []any `json:"data"`
     }
 )
