@@ -4,7 +4,7 @@
 package types
 
 type BaseResp struct {
-	Code int    `json:"code"`
+	Code int32  `json:"code"`
 	Msg  string `json:"msg"`
 }
 

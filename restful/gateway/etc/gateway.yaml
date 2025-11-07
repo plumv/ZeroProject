@@ -1,6 +1,6 @@
 Name: gateway.http
 Host: 0.0.0.0
-Port: 9000
+Port: 10000
 Log:
   Mode: console
   Level: debug
@@ -32,3 +32,5 @@ Upstreams:
     Mappings:
       - Method: post
         Path: /user/list
+      - Method: get
+        Path: /user/:id

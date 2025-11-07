@@ -24,7 +24,7 @@ type (
     }
     // 统一的响应格式内容
     BaseResp {
-        Code int    `json:"code"` // 状态码
+        Code int32    `json:"code"` // 状态码
         Msg  string `json:"msg"` // 状态信息
         //    Data any   `json:"data"`
     }

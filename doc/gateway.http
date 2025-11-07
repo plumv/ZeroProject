@@ -1,8 +1,8 @@
-### 访问用户api服务，获取用户信息
+### 访问用户api服务，获取用户信息列表
 POST http://localhost:8000/boss/user/list
 
-### 访问网关服务，获取用户信息
-POST http://localhost:9000/user/list
+### 访问网关服务，获取用户信息列表
+POST http://localhost:10000/user/list
 
 ### 访问图书gpc服务，获取图书信息
 GRPC localhost:9001/book.BookService/GetBook
@@ -19,4 +19,8 @@ GRPC localhost:9000/boss.UserService/GetUser
 }
 
 
+### 访问用户api服务，获取用户信息
+GET http://localhost:8000/boss/user/1
 
+### 访问网关服务，获取用户信息
+GET http://localhost:10000/user/1
