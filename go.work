@@ -1,4 +1,12 @@
-go 1.25
+go 1.25.2
 
 use (
+	./internal/model
+	./internal/service/base
+	./internal/service/book
+	./internal/service/user
+	./restful/boss
+	./service/book
+	./service/user
+	restful/gateway
 )

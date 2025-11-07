@@ -1,0 +1,6 @@
+### 访问用户api服务，获取用户信息
+POST http://localhost:8000/boss/user/list
+
+### 访问网关服务，获取用户信息
+POST http://localhost:9000/user/list
+

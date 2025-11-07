@@ -1,0 +1,34 @@
+Name: gateway.http
+Host: 0.0.0.0
+Port: 9000
+Log:
+  Mode: console
+  Level: debug
+
+Mode: dev
+# http访问转发规则，先根据Path匹配请求地址然后再请求前加Prefix后再转发给下游服务
+Upstreams:
+#  支持访问 http://localhost:9000/user/list 可以成功转发到下游服务器
+#  - Name: user.http
+#    Http:
+#      Target: localhost:8000
+#      Prefix: /
+#    Mappings:
+#      - Method: post
+#        Path: /user/list
+# 支持访问 http://localhost:9000/list 可以成功转发到下游服务器
+#  - Name: user.http
+#    Http:
+#      Target: localhost:8000
+#      Prefix: /user
+#    Mappings:
+#      - Method: post
+#        Path: /list
+# 最总版本 访问地址为：http://localhost:9000/user/list http://localhost:8000/boss/user/list
+  - Name: user.http
+    Http:
+      Target: localhost:8000
+      Prefix: /boss
+    Mappings:
+      - Method: post
+        Path: /user/list

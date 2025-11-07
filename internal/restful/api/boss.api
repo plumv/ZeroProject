@@ -1,0 +1,87 @@
+syntax = "v1"
+
+/*
+运行命令为: goctl api go --api api/boss.api --dir .
+*/
+import "base.api"
+
+type (
+	User {
+		Id    int64  `json:"id"`
+		Name  string `json:"name"`
+		Age   int32  `json:"age"`
+		Email string `json:"email"`
+	}
+	UserQueryReq {
+		Name string `json:"name,optional"`
+		Age  int32  `json:"age,optional"`
+	}
+	UserCteateReq {
+		Name     string `json:"name"`
+		Age      int32  `json:"age,range=[0:200]"`
+		Email    string `json:"email,range=[0:200]"`
+		Password string `json:"passwrod"`
+	}
+	UserUpdateReq {
+		IdPathReq
+		Name  string `json:"name"`
+		Age   int32  `json:"age,range=[0:200]"`
+		Email string `json:"email,range=[0:200]"`
+	}
+	UserIdReq {
+		IdPathReq
+	}
+	UserListReq {
+		Sort  SortReq      `json:"sort,optional"`
+		Query UserQueryReq `json:"query,optional"`
+	}
+	UserPageReq {
+		Page  PageReq      `json:"page,optional"`
+		Sort  SortReq      `json:"sort,optional"`
+		Query UserQueryReq `json:"query,optional"`
+	}
+	UserResp {
+		R    BaseResp `json:"r"`
+		data User     `json:"data"`
+	}
+	UserListResp {
+		R    BaseResp `json:"r"`
+		Data []User   `json:"data"`
+	}
+	UserPageResp {
+		R    BaseResp `json:"r"`
+		Page PageResp `json:"page"`
+		Data []User   `json:"data"`
+	}
+)
+
+@server (
+	//        jwt:        Auth
+	prefix: /boss
+	// 组名 可以决定handler，logic,types下的代码路径
+	group:   user
+	timeout: 3s
+	//        middleware: AuthInterceptor
+	maxBytes: 1048576
+)
+// 服务名可以重复，服务名指定了main，配置文件的名称
+service boss {
+	@handler createUser
+	post /user (UserCteateReq) returns (UserResp)
+
+	@handler getUser
+	get /user/:id (IdPathReq) returns (UserResp)
+
+	@handler updateUser
+	put /user/:id (UserUpdateReq) returns (UserResp)
+
+	@handler deleteUser
+	delete /user/:id (IdPathReq) returns (BaseResp)
+
+	@handler listUsers
+	post /user/list (UserListReq) returns (UserListResp)
+
+	@handler pageUsers
+	post /user/page (UserPageReq) returns (UserPageResp)
+}
+
