@@ -15,7 +15,8 @@ goctl rpc protoc service/pb/book.proto --go_out=./service/book/pb --go-grpc_out=
 goctl rpc protoc service/pb/user.proto --go_out=./service/user/pb --go-grpc_out=./service/user/pb --zrpc_out=./service/user/ --style=go_zero --multiple
 
 goctl api go --api internal/restful/api/boss.api --dir ./restful/boss --type-group
-
+ 生成swagger文档
+goctl api swagger --api internal/restful/api/boss.api --dir ./doc/swagger/boss
 
 # 项目结构
 .
