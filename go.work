@@ -1,7 +1,6 @@
 go 1.25.2
 
 use (
-	./internal/model
 	./internal/service/base
 	./internal/service/book
 	./internal/service/boss
