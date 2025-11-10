@@ -24,3 +24,7 @@ GET http://localhost:8000/boss/user/1
 
 ### 访问网关服务，获取用户信息
 GET http://localhost:10000/user/1
+
+
+### 访问rpc网关服务，获取图书信息
+GET http://localhost:10000/GetBook/1

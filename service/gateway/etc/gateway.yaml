@@ -1,0 +1,15 @@
+Name: gateway
+Host: 0.0.0.0
+Port: 10000
+Upstreams:
+  - Name: BookRpc
+    Grpc:
+      Target: localhost:9001
+    # proto的描述文件，当不配置此项时，采用grpcReflection机制，此时要求BookRpc服务是dev/test模式启动
+#    ProtoSets:
+#      - book.pb
+    # Mappings can also be written in proto options
+    Mappings:
+      - Method: get
+        Path: /GetBook/:id
+        RpcPath: book.BookService/GetBook

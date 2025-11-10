@@ -8,4 +8,5 @@ use (
 	./restful/gateway
 	./service/book
 	./service/boss
+	./service/gateway
 )
